@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ridgeline · HTTP Monitor</title>
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <strong
+        ><svg width="37" height="28" viewBox="0 0 37 28" aria-hidden="true">
+          <path
+            fill="none"
+            stroke="#008675"
+            stroke-width="4"
+            d="M1 24 13 5 24 24H13L25 5 36 24"
+          />
+        </svg>
+        Ridgeline</strong
+      ><button hidden id="logout">Sign out</button>
+    </header>
+    <main>
+      <section id="auth">
+        <aside>
+          <small>HTTP MONITORING</small>
+          <h1>Check your sites<br />at a glance.</h1>
+          <svg
+            viewBox="0 0 500 360"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <defs>
+              <pattern
+                id="grid"
+                width="32"
+                height="32"
+                patternUnits="userSpaceOnUse"
+              >
+                <path d="M32 0H0V32" fill="none" stroke="white" opacity=".22" />
+              </pattern>
+            </defs>
+            <rect width="500" height="360" fill="url(#grid)" />
+            <circle cx="340" cy="145" r="77" fill="#ffca82" />
+            <path
+              fill="#79c9b0"
+              d="M0 170 82 106 151 174 194 155 235 180 309 124 355 159 406 102 500 182V360H0"
+            />
+            <path
+              fill="#359891"
+              d="M0 238 78 200 112 211 226 109 260 151 273 147 362 233 500 144V360H0"
+            />
+            <path
+              fill="#09666a"
+              d="M0 180 125 255 198 201 275 254 317 231 372 248 500 177V360H0"
+            />
+            <path
+              fill="#093d47"
+              d="M0 305 114 242 196 275 241 264 322 309 500 225V360H0"
+            />
+            <path
+              stroke="#baffce"
+              stroke-width="3"
+              fill="none"
+              d="M0 227H97L120 194 151 259 226 109 289 228 310 201 329 227H500"
+            />
+            <circle cx="226" cy="109" r="19" fill="#baffce" opacity=".35" />
+            <circle cx="226" cy="109" r="8" fill="#d5ffdc" />
+          </svg>
+        </aside>
+        <form id="credentials">
+          <h2 id="heading">Welcome back</h2>
+          <p id="intro">Sign in to your monitoring dashboard.</p>
+          <label
+            >Username<input
+              name="username"
+              required
+              pattern="[a-zA-Z0-9_]{3,32}"
+              maxlength="32"
+              autocomplete="username"
+              title="3–32 letters (A–Z), digits or underscores"
+          /></label>
+          <label
+            >Password<input
+              name="password"
+              type="password"
+              required
+              minlength="8"
+              maxlength="128"
+              autocomplete="current-password"
+          /></label>
+          <button class="primary" id="submitAuth">Sign in</button>
+          <div role="status" id="feedback"></div>
+          <footer>
+            <span id="question">New to Ridgeline?</span>
+            <button type="button" class="link" id="switch">
+              Create account
+            </button>
+          </footer>
+        </form>
+      </section>
+      <section hidden id="dashboard">
+        <div class="row">
+          <h1>Monitors</h1>
+          <button id="refresh">↻ Refresh</button
+          ><button class="primary" id="add">+ Add monitor</button>
+        </div>
+        <div role="status" id="notice"></div>
+        <div id="list"></div>
+        <section id="details" hidden>
+          <label>Monitor<select id="target"></select></label>
+          <div class="columns">
+            <article>
+              <h2>Daily checks</h2>
+              <label
+                >Date (UTC)<input
+                  type="date"
+                  min="0001-01-01"
+                  required
+                  id="date"
+                  max="9999-12-31"
+              /></label>
+              <div id="stats" aria-live="polite"></div>
+            </article>
+            <article>
+              <h2>Alert history</h2>
+              <div id="alerts" aria-live="polite"></div>
+            </article>
+          </div>
+        </section>
+      </section>
+    </main>
+    <dialog aria-labelledby="mode">
+      <form id="settings">
+        <h2 id="mode"></h2>
+        <label
+          >URL<input
+            name="url"
+            type="url"
+            required
+            pattern="https?://.+"
+            maxlength="2048"
+            placeholder="https://example.com"
+        /></label>
+        <label
+          >Check interval (30–300 seconds)<input
+            name="interval_seconds"
+            type="number"
+            min="30"
+            max="300"
+            required
+            value="30"
+        /></label>
+        <label
+          >Failure threshold (0–100)<input
+            name="failure_threshold"
+            type="number"
+            min="0"
+            max="100"
+            required
+            value="3"
+        /></label>
+        <div role="status" id="result"></div>
+        <div class="row">
+          <button id="cancel" type="button">Cancel</button
+          ><button class="primary">Save monitor</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>
